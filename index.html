@@ -1,560 +1,454 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. R.K. Bhatt English Medium School, Palsana</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>School Portal | Dr. R.K. Bhatt English Medium School</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Inter', sans-serif; }
-    body.dark-mode { background: #0f172a; color: #e2e8f0; }
-    .dark-mode .bg-white { background-color: #1e293b; }
-    .dark-mode .bg-slate-50 { background-color: #0f172a; }
-    .dark-mode .bg-slate-100 { background-color: #334155; }
-    .dark-mode .bg-slate-200 { background-color: #475569; }
-    .dark-mode .bg-blue-50 { background-color: #172554; }
-    .dark-mode .border-slate-100,
-    .dark-mode .border-slate-200 { border-color: #334155; }
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; }
+    .page { display: none; }
+    .page.active { display: block; animation: appear .2s ease-out; }
+    @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    body.dark-mode { background: #0b1220; color: #e2e8f0; }
+    .dark-mode .surface { background: #111c2f; border-color: #26364f; }
+    .dark-mode .soft-surface { background: #17243a; }
+    .dark-mode .main-text { color: #e2e8f0; }
+    .dark-mode .muted-text { color: #9aacc4; }
+    .dark-mode .text-slate-900,
     .dark-mode .text-slate-800,
     .dark-mode .text-slate-700 { color: #e2e8f0; }
     .dark-mode .text-slate-600,
-    .dark-mode .text-slate-500 { color: #94a3b8; }
-    .dark-mode .text-slate-400 { color: #64748b; }
-    .dark-mode input,
-    .dark-mode table { color: #e2e8f0; }
-    .dark-mode input { background-color: #334155; }
-    .dark-mode nav.fixed { background-color: #1e293b; border-color: #334155; }
-    .dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #334155; }
-    .theme-toggle { cursor: pointer; }
-    .theme-toggle i { width: 1rem; text-align: center; }
-    .tab-section { display: none; }
-    .tab-section.active { display: block; animation: fadeIn 0.25s ease-in-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @media print {
-      body * { visibility: hidden; }
-      #receipt-content, #receipt-content * { visibility: visible; }
-      #receipt-content { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; }
-      .no-print { display: none !important; }
-    }
+    .dark-mode .text-slate-500 { color: #9aacc4; }
+    .dark-mode .border-slate-100,
+    .dark-mode .border-slate-200 { border-color: #26364f; }
+    .dark-mode .field { color: #e2e8f0; background: #0b1220; border-color: #354862; }
+    .dark-mode .mobile-bar { background: #111c2f; border-color: #26364f; }
+    #portal:not(.hidden) { display: flex; flex-direction: column; }
+    .field { width: 100%; border: 1px solid #dbe3ee; border-radius: .75rem; padding: .65rem .8rem; outline: none; background: #fff; }
+    .field:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 14%); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    @media print { .no-print { display: none !important; } }
+    @media (min-width: 768px) { #portal:not(.hidden) { flex-direction: row; } }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col md:flex-row">
-
-  <!-- Desktop Sidebar -->
-  <aside class="hidden md:flex md:flex-col w-72 bg-blue-900 text-white min-h-screen p-5 sticky top-0 h-screen">
-    <div class="flex items-center gap-3 pb-6 border-b border-blue-800">
-      <div class="w-11 h-11 rounded-xl bg-white text-blue-900 flex items-center justify-center font-extrabold text-xl shadow">
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <section id="login-screen" class="min-h-screen flex items-center justify-center p-5 bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-800">
+    <div class="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
+      <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-900 text-2xl text-white">
         <i class="fa-solid fa-graduation-cap"></i>
       </div>
-      <div>
-        <h1 class="font-bold text-sm leading-tight">Dr. R.K. Bhatt English Medium School</h1>
-        <p class="text-xs text-blue-200">Palsana, Gujarat</p>
-      </div>
+      <p class="text-center text-xs font-bold uppercase tracking-[.18em] text-blue-700">Dr. R.K. Bhatt English Medium School</p>
+      <h1 class="mt-2 text-center text-2xl font-extrabold text-slate-900">School Portal</h1>
+      <p class="mt-2 text-center text-sm text-slate-500">Palsana, Gujarat · Sign in with your Google account to continue.</p>
+      <button id="sign-in-button" class="mt-7 flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 px-4 py-3 font-semibold text-slate-700 transition hover:bg-slate-50">
+        <i class="fa-brands fa-google text-lg text-blue-600"></i> Continue with Google
+      </button>
+      <p id="login-message" class="mt-4 min-h-5 text-center text-sm text-red-600" role="status"></p>
+      <p class="mt-4 text-center text-xs text-slate-400">School information is available to signed-in users. Student records are restricted to the school administrator.</p>
     </div>
+  </section>
 
-    <nav class="mt-6 flex-1 space-y-1.5">
-      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium bg-blue-800 text-white transition">
-        <i class="fa-solid fa-house w-5"></i> Dashboard
-      </button>
-      <button onclick="switchTab('fees')" data-tab="fees" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/60 transition">
-        <i class="fa-solid fa-credit-card w-5"></i> Fees & Payments
-      </button>
-      <button onclick="switchTab('attendance')" data-tab="attendance" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/60 transition">
-        <i class="fa-solid fa-calendar-check w-5"></i> Attendance
-      </button>
-      <button onclick="switchTab('timetable')" data-tab="timetable" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/60 transition">
-        <i class="fa-solid fa-clock w-5"></i> Timetable
-      </button>
-      <button onclick="switchTab('homework')" data-tab="homework" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/60 transition">
-        <i class="fa-solid fa-book-open w-5"></i> Homework
-      </button>
-      <button onclick="switchTab('notices')" data-tab="notices" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/60 transition">
-        <i class="fa-solid fa-bullhorn w-5"></i> Notice Board
-      </button>
-    </nav>
-
-    <div class="pt-4 border-t border-blue-800 flex items-center gap-3">
-      <div class="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center font-bold text-sm">FS</div>
-      <div class="flex-1">
-        <p class="text-sm font-semibold">Faisal</p>
-        <p class="text-xs text-blue-300">ID: RKB-2026-1014</p>
+  <div id="portal" class="hidden min-h-screen">
+    <aside class="no-print hidden w-72 shrink-0 flex-col bg-blue-950 p-5 text-white md:flex">
+      <div class="flex items-center gap-3 border-b border-blue-800 pb-5">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-xl text-blue-950"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div><h1 class="text-sm font-bold leading-tight">Dr. R.K. Bhatt English Medium School</h1><p class="mt-1 text-xs text-blue-200">Palsana, Gujarat</p></div>
       </div>
-      <button onclick="toggleTheme()" class="theme-toggle w-9 h-9 rounded-lg bg-blue-800 text-blue-100 hover:bg-blue-700 transition" title="Toggle dark mode" aria-label="Toggle dark mode">
-        <i class="fa-solid fa-moon"></i>
-      </button>
-    </div>
-  </aside>
-
-  <!-- Mobile Top Header -->
-  <header class="md:hidden bg-blue-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-lg bg-white text-blue-900 flex items-center justify-center font-bold">
-        <i class="fa-solid fa-graduation-cap"></i>
-      </div>
-      <div>
-        <h1 class="font-bold text-xs leading-tight">Dr. R.K. Bhatt English Medium School</h1>
-        <p class="text-[11px] text-blue-200">Palsana</p>
-      </div>
-    </div>
-    <div class="flex items-center gap-2">
-      <span class="text-xs bg-blue-800 px-2.5 py-1 rounded-full">Class 12</span>
-      <button onclick="toggleTheme()" class="theme-toggle w-9 h-9 rounded-lg bg-blue-800 text-white flex items-center justify-center" title="Toggle dark mode" aria-label="Toggle dark mode">
-        <i class="fa-solid fa-moon"></i>
-      </button>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 p-4 md:p-8 pb-24 md:pb-8 max-w-6xl mx-auto w-full">
-
-    <!-- DASHBOARD -->
-    <section id="dashboard" class="tab-section active space-y-6">
-      <div class="bg-gradient-to-r from-blue-800 to-blue-600 text-white rounded-2xl p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <p class="text-blue-200 text-xs uppercase tracking-wider font-semibold">Dr. R.K. Bhatt English Medium School, Palsana</p>
-          <h2 class="text-2xl font-bold mt-1">Welcome, Faisal 👋</h2>
-          <p class="text-sm text-blue-100 mt-1">Admission ID: RKB-2026-1014 &bull; Class 12 (Commerce) &bull; Roll No. 14</p>
-        </div>
-        <button onclick="switchTab('fees')" class="bg-white text-blue-900 font-semibold px-5 py-2.5 rounded-xl shadow hover:bg-blue-50 transition text-sm">
-          <i class="fa-solid fa-indian-rupee-sign mr-1"></i> Pay Pending Fees
-        </button>
-      </div>
-
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-green-100 text-green-600 flex items-center justify-center mb-3">
-            <i class="fa-solid fa-calendar-check"></i>
-          </div>
-          <p class="text-xs text-slate-500">Attendance</p>
-          <h3 class="text-2xl font-bold text-slate-800 mt-0.5">92%</h3>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center mb-3">
-            <i class="fa-solid fa-wallet"></i>
-          </div>
-          <p class="text-xs text-slate-500">Pending Fees</p>
-          <h3 id="dash-pending-amount" class="text-2xl font-bold text-red-600 mt-0.5">₹6,200</h3>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3">
-            <i class="fa-solid fa-book-open"></i>
-          </div>
-          <p class="text-xs text-slate-500">Pending Homework</p>
-          <h3 id="dash-hw-count" class="text-2xl font-bold text-slate-800 mt-0.5">3</h3>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-3">
-            <i class="fa-solid fa-bell"></i>
-          </div>
-          <p class="text-xs text-slate-500">School Notices</p>
-          <h3 class="text-2xl font-bold text-slate-800 mt-0.5">3</h3>
+      <nav class="mt-6 flex-1 space-y-1">
+        <button data-page="dashboard" class="side-link w-full rounded-xl bg-blue-800 px-4 py-3 text-left text-sm font-semibold"><i class="fa-solid fa-house mr-3 w-4"></i>Overview</button>
+        <button data-page="notices" class="side-link w-full rounded-xl px-4 py-3 text-left text-sm text-blue-100 hover:bg-blue-900"><i class="fa-solid fa-bullhorn mr-3 w-4"></i>Notice board</button>
+        <button data-page="timetable" class="side-link w-full rounded-xl px-4 py-3 text-left text-sm text-blue-100 hover:bg-blue-900"><i class="fa-solid fa-calendar-days mr-3 w-4"></i>Timetable</button>
+        <button id="admin-nav" data-page="admin" class="side-link hidden w-full rounded-xl px-4 py-3 text-left text-sm text-blue-100 hover:bg-blue-900"><i class="fa-solid fa-sliders mr-3 w-4"></i>Admin control</button>
+      </nav>
+      <div class="border-t border-blue-800 pt-4">
+        <p id="sidebar-email" class="truncate text-xs text-blue-200"></p>
+        <span id="role-badge" class="mt-2 inline-flex rounded-full bg-blue-800 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide">User</span>
+        <div class="mt-4 flex gap-2">
+          <button class="theme-toggle flex-1 rounded-lg bg-blue-900 px-3 py-2 text-xs hover:bg-blue-800"><i class="fa-solid fa-moon mr-2"></i>Theme</button>
+          <button class="sign-out-button rounded-lg bg-blue-900 px-3 py-2 text-xs hover:bg-blue-800" aria-label="Sign out"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
         </div>
       </div>
+    </aside>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-bold text-slate-800">Today's Timetable</h3>
-            <button onclick="switchTab('timetable')" class="text-xs text-blue-700 font-semibold hover:underline">View All</button>
+    <div class="flex min-h-screen min-w-0 flex-1 flex-col">
+      <header class="no-print sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur md:px-8">
+        <div class="flex items-center gap-3">
+          <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-900 text-white md:hidden"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div><p class="text-sm font-bold text-slate-800 md:text-base">School Portal</p><p id="welcome-email" class="max-w-[52vw] truncate text-xs text-slate-500"></p></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="header-role" class="hidden rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800 sm:inline-flex">Signed in</span>
+          <button class="theme-toggle rounded-lg border border-slate-200 px-3 py-2 text-slate-600 hover:bg-slate-50" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+          <button class="sign-out-button rounded-lg px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 md:hidden" aria-label="Sign out"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-6xl flex-1 p-4 pb-24 md:p-8">
+        <section id="page-dashboard" class="page active space-y-6">
+          <div class="overflow-hidden rounded-3xl bg-gradient-to-r from-blue-950 via-blue-800 to-indigo-700 p-6 text-white shadow-lg md:p-8">
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-blue-200">Dr. R.K. Bhatt English Medium School · Palsana</p>
+            <h2 class="mt-2 text-2xl font-extrabold md:text-3xl">Welcome to the school portal</h2>
+            <p class="mt-2 max-w-2xl text-sm text-blue-100">Stay up to date with school notices and the class timetable.</p>
+            <button data-go="notices" class="mt-5 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-blue-950 hover:bg-blue-50">View notices <i class="fa-solid fa-arrow-right ml-2"></i></button>
           </div>
-          <div class="space-y-3 text-sm">
-            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
-              <div><p class="font-semibold">Accountancy</p><p class="text-xs text-slate-500">08:00 AM - 08:45 AM</p></div>
-              <span class="text-xs bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full font-medium">Room 104</span>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <article class="surface rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between"><div><p class="text-sm text-slate-500">School notices</p><p id="notice-count" class="mt-1 text-3xl font-extrabold text-slate-900">—</p></div><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700"><i class="fa-solid fa-bullhorn"></i></div></div>
+              <button data-go="notices" class="mt-4 text-sm font-bold text-blue-700 hover:underline">Open notice board</button>
+            </article>
+            <article class="surface rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between"><div><p class="text-sm text-slate-500">Timetable entries</p><p id="timetable-count" class="mt-1 text-3xl font-extrabold text-slate-900">—</p></div><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-50 text-violet-700"><i class="fa-solid fa-calendar-days"></i></div></div>
+              <button data-go="timetable" class="mt-4 text-sm font-bold text-blue-700 hover:underline">View timetable</button>
+            </article>
+          </div>
+          <div class="surface rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+            <div class="mb-4 flex items-center justify-between"><h3 class="font-bold text-slate-900">Latest notice</h3><button data-go="notices" class="text-sm font-semibold text-blue-700 hover:underline">All notices</button></div>
+            <div id="latest-notice" class="text-sm text-slate-500">Loading school notices…</div>
+          </div>
+        </section>
+
+        <section id="page-notices" class="page space-y-5">
+          <div><p class="text-xs font-bold uppercase tracking-[.16em] text-blue-700">School updates</p><h2 class="mt-1 text-2xl font-extrabold text-slate-900">Notice board</h2><p class="mt-1 text-sm text-slate-500">Official announcements from the school.</p></div>
+          <div id="notices-list" class="space-y-4"><p class="text-sm text-slate-500">Loading notices…</p></div>
+        </section>
+
+        <section id="page-timetable" class="page space-y-5">
+          <div><p class="text-xs font-bold uppercase tracking-[.16em] text-blue-700">Class schedule</p><h2 class="mt-1 text-2xl font-extrabold text-slate-900">Timetable</h2><p class="mt-1 text-sm text-slate-500">School-wide class schedule.</p></div>
+          <div id="timetable-list" class="grid gap-4 md:grid-cols-2"><p class="text-sm text-slate-500">Loading timetable…</p></div>
+        </section>
+
+        <section id="page-admin" class="page space-y-5">
+          <div class="rounded-2xl bg-gradient-to-r from-blue-950 to-blue-800 p-6 text-white">
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-blue-200">Administrator access</p>
+            <h2 class="mt-1 text-2xl font-extrabold">Admin control</h2>
+            <p class="mt-1 text-sm text-blue-100">Manage school announcements and private student records.</p>
+          </div>
+          <div class="surface rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <label class="block w-full sm:max-w-xs"><span class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">Manage section</span>
+                <select id="record-category" class="field">
+                  <option value="notices">Notices (visible to signed-in users)</option>
+                  <option value="timetable">Timetable (visible to signed-in users)</option>
+                  <option value="homework">Homework (admin only)</option>
+                  <option value="attendance">Attendance (admin only)</option>
+                  <option value="fees">Fee records (admin only)</option>
+                </select>
+              </label>
+              <button id="new-record-button" class="rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-900"><i class="fa-solid fa-plus mr-2"></i>Add record</button>
             </div>
-            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
-              <div><p class="font-semibold">Statistics</p><p class="text-xs text-slate-500">08:50 AM - 09:35 AM</p></div>
-              <span class="text-xs bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full font-medium">Room 104</span>
-            </div>
-            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
-              <div><p class="font-semibold">Hindi (Second Language)</p><p class="text-xs text-slate-500">09:40 AM - 10:25 AM</p></div>
-              <span class="text-xs bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full font-medium">Room 104</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-bold text-slate-800">Latest Notice</h3>
-            <button onclick="switchTab('notices')" class="text-xs text-blue-700 font-semibold hover:underline">View All</button>
-          </div>
-          <div class="p-4 bg-blue-50 border border-blue-100 rounded-xl">
-            <span class="text-[11px] font-semibold bg-blue-700 text-white px-2 py-0.5 rounded-full">Important</span>
-            <h4 class="font-bold text-slate-800 mt-2">Winter Vacation & Unit Test Schedule</h4>
-            <p class="text-xs text-slate-600 mt-1">Dr. R.K. Bhatt English Medium School, Palsana will observe Winter Vacation from Dec 25, 2026 to Jan 1, 2027. Unit tests begin Jan 5, 2027.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEES & PAYMENTS -->
-    <section id="fees" class="tab-section space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 class="text-2xl font-bold text-slate-800">Fees & Online Payments</h2>
-          <p class="text-sm text-slate-500">Secure payment portal for Dr. R.K. Bhatt English Medium School, Palsana</p>
-        </div>
-      </div>
-      <div id="fees-list" class="space-y-4"></div>
-    </section>
-
-    <!-- ATTENDANCE -->
-    <section id="attendance" class="tab-section space-y-6">
-      <div>
-        <h2 class="text-2xl font-bold text-slate-800">Attendance Calendar</h2>
-        <p class="text-sm text-slate-500">December 2026</p>
-      </div>
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-        <div class="flex flex-wrap gap-4 mb-5 text-xs font-medium">
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-green-500 inline-block"></span> Present</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-500 inline-block"></span> Absent</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Holiday/Sunday</span>
-        </div>
-        <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-500 mb-2">
-          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-        </div>
-        <div id="attendance-grid" class="grid grid-cols-7 gap-2 text-center text-sm"></div>
-      </div>
-    </section>
-
-    <!-- TIMETABLE -->
-    <section id="timetable" class="tab-section space-y-6">
-      <div>
-        <h2 class="text-2xl font-bold text-slate-800">Class Timetable</h2>
-        <p class="text-sm text-slate-500">Class 12 (Commerce) &bull; Room 104</p>
-      </div>
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-blue-50 text-blue-900 text-xs uppercase">
-            <tr>
-              <th class="px-5 py-3.5">Time</th>
-              <th class="px-5 py-3.5">Subject</th>
-              <th class="px-5 py-3.5">Teacher</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            <tr><td class="px-5 py-3.5 font-medium">08:00 - 08:45 AM</td><td class="px-5 py-3.5">Accountancy</td><td class="px-5 py-3.5 text-slate-500">Mr. Patel</td></tr>
-            <tr><td class="px-5 py-3.5 font-medium">08:50 - 09:35 AM</td><td class="px-5 py-3.5">Statistics</td><td class="px-5 py-3.5 text-slate-500">Mrs. Mehta</td></tr>
-            <tr><td class="px-5 py-3.5 font-medium">09:40 - 10:25 AM</td><td class="px-5 py-3.5">Hindi (Second Language)</td><td class="px-5 py-3.5 text-slate-500">Mr. Sharma</td></tr>
-            <tr class="bg-amber-50"><td class="px-5 py-3 font-medium">10:25 - 10:45 AM</td><td class="px-5 py-3 font-semibold text-amber-800" colspan="2">Recess Break</td></tr>
-            <tr><td class="px-5 py-3.5 font-medium">10:45 - 11:30 AM</td><td class="px-5 py-3.5">Economics</td><td class="px-5 py-3.5 text-slate-500">Ms. Desai</td></tr>
-            <tr><td class="px-5 py-3.5 font-medium">11:35 - 12:20 PM</td><td class="px-5 py-3.5">English</td><td class="px-5 py-3.5 text-slate-500">Mrs. Bhatt</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- HOMEWORK -->
-    <section id="homework" class="tab-section space-y-6">
-      <div>
-        <h2 class="text-2xl font-bold text-slate-800">Homework Tracker</h2>
-        <p class="text-sm text-slate-500">Check off assignments once completed</p>
-      </div>
-      <div id="homework-list" class="space-y-3"></div>
-    </section>
-
-    <!-- NOTICE BOARD -->
-    <section id="notices" class="tab-section space-y-6">
-      <div>
-        <h2 class="text-2xl font-bold text-slate-800">Notice Board</h2>
-        <p class="text-sm text-slate-500">Official circulars from Dr. R.K. Bhatt English Medium School, Palsana</p>
-      </div>
-      <div class="space-y-4">
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-          <div class="flex justify-between items-start mb-2">
-            <span class="text-xs font-semibold bg-red-100 text-red-700 px-2.5 py-1 rounded-full">Important</span>
-            <span class="text-xs text-slate-400">18 Dec 2026</span>
-          </div>
-          <h3 class="font-bold text-slate-800">Winter Vacation & Unit Test Schedule</h3>
-          <p class="text-sm text-slate-600 mt-1">Winter vacation starts on 25 December 2026 and school reopens on 2 January 2027. Unit Test-2 begins on 5 January 2027.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-          <div class="flex justify-between items-start mb-2">
-            <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full">Academic</span>
-            <span class="text-xs text-slate-400">15 Dec 2026</span>
-          </div>
-          <h3 class="font-bold text-slate-800">Parent-Teacher Meeting (PTM)</h3>
-          <p class="text-sm text-slate-600 mt-1">PTM for Class 12 Commerce will be held on Saturday, 20 December 2026 from 09:00 AM to 12:30 PM in Room 104.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-          <div class="flex justify-between items-start mb-2">
-            <span class="text-xs font-semibold bg-green-100 text-green-700 px-2.5 py-1 rounded-full">Event</span>
-            <span class="text-xs text-slate-400">10 Dec 2026</span>
-          </div>
-          <h3 class="font-bold text-slate-800">Annual Sports Day Registration</h3>
-          <p class="text-sm text-slate-600 mt-1">Interested students can submit their names for Cricket, Athletics, and Chess events to the sports teacher by 22 December.</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around py-2 z-30">
-    <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mob-nav flex flex-col items-center text-blue-800 text-[10px] font-semibold">
-      <i class="fa-solid fa-house text-lg mb-0.5"></i> Home
-    </button>
-    <button onclick="switchTab('fees')" data-tab="fees" class="mob-nav flex flex-col items-center text-slate-500 text-[10px] font-medium">
-      <i class="fa-solid fa-credit-card text-lg mb-0.5"></i> Fees
-    </button>
-    <button onclick="switchTab('attendance')" data-tab="attendance" class="mob-nav flex flex-col items-center text-slate-500 text-[10px] font-medium">
-      <i class="fa-solid fa-calendar-check text-lg mb-0.5"></i> Attendance
-    </button>
-    <button onclick="switchTab('homework')" data-tab="homework" class="mob-nav flex flex-col items-center text-slate-500 text-[10px] font-medium">
-      <i class="fa-solid fa-book-open text-lg mb-0.5"></i> Homework
-    </button>
-    <button onclick="switchTab('notices')" data-tab="notices" class="mob-nav flex flex-col items-center text-slate-500 text-[10px] font-medium">
-      <i class="fa-solid fa-bullhorn text-lg mb-0.5"></i> Notices
-    </button>
-  </nav>
-
-  <!-- Payment Modal -->
-  <div id="payment-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
-      <div class="flex justify-between items-center pb-3 border-b">
-        <h3 class="font-bold text-lg text-slate-800">Complete Fee Payment</h3>
-        <button onclick="closePaymentModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
-      </div>
-      <div class="py-4">
-        <p class="text-sm text-slate-500">Paying for:</p>
-        <p id="pay-title" class="font-bold text-slate-800 text-base"></p>
-        <p id="pay-amount" class="text-2xl font-extrabold text-blue-800 mt-1"></p>
-
-        <div class="mt-4 space-y-2">
-          <label class="text-xs font-semibold text-slate-500 uppercase">Select Payment Method</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="selectMethod('UPI')" class="pay-method-btn border-2 border-blue-700 bg-blue-50 text-blue-900 rounded-xl p-2.5 text-xs font-semibold">UPI</button>
-            <button onclick="selectMethod('Card')" class="pay-method-btn border border-slate-200 text-slate-600 rounded-xl p-2.5 text-xs font-semibold">Card</button>
-            <button onclick="selectMethod('Net Banking')" class="pay-method-btn border border-slate-200 text-slate-600 rounded-xl p-2.5 text-xs font-semibold">NetBank</button>
-          </div>
-        </div>
-        <div id="upi-field" class="mt-4">
-          <input type="text" placeholder="Enter UPI ID (e.g. name@upi)" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
-        </div>
-      </div>
-      <button id="confirm-pay-btn" onclick="processPayment()" class="w-full bg-blue-800 hover:bg-blue-900 text-white font-semibold py-3 rounded-xl transition">
-        Pay Securely Now
-      </button>
-    </div>
-  </div>
-
-  <!-- Receipt Modal -->
-  <div id="receipt-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div id="receipt-content" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
-      <div class="text-center border-b pb-4">
-        <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-2 text-2xl">
-          <i class="fa-solid fa-check"></i>
-        </div>
-        <h3 class="font-bold text-base text-slate-800">Dr. R.K. Bhatt English Medium School</h3>
-        <p class="text-xs text-slate-500">Palsana, Gujarat &bull; Official Fee Receipt</p>
-      </div>
-      <div id="receipt-details" class="py-4 space-y-2.5 text-sm"></div>
-      <div class="no-print flex gap-3 mt-4 pt-3 border-t">
-        <button onclick="window.print()" class="flex-1 bg-blue-800 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-blue-900">
-          <i class="fa-solid fa-print mr-1"></i> Print Receipt
-        </button>
-        <button onclick="closeReceiptModal()" class="flex-1 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-200">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const feesData = [
-      { id: 1, title: "Quarter 3 Tuition Fee", due: "25 Dec 2026", amount: 4500, status: "pending", receipt: null },
-      { id: 2, title: "School Bus Fee (Dec 2026)", due: "25 Dec 2026", amount: 1200, status: "pending", receipt: null },
-      { id: 3, title: "Unit Test-2 Exam Fee", due: "30 Dec 2026", amount: 500, status: "pending", receipt: null },
-      { id: 4, title: "Quarter 2 Tuition Fee", due: "15 Sep 2026", amount: 4500, status: "paid", receipt: { txnId: "TXN8942103", date: "10 Sep 2026", method: "UPI" } }
-    ];
-
-    const homeworkData = [
-      { id: 1, subject: "Accountancy", task: "Complete Subsidiary Books Exercise 4.2", due: "Tomorrow", done: false },
-      { id: 2, subject: "Statistics", task: "Solve Standard Deviation questions (Q1 to Q5)", due: "21 Dec 2026", done: false },
-      { id: 3, subject: "Hindi (Second Language)", task: "Write Kabir Das dohe summary in notebook", due: "22 Dec 2026", done: false }
-    ];
-
-    let activeFeeId = null;
-    let selectedMethod = 'UPI';
-
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        if (b.dataset.tab === tabId) {
-          b.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium bg-blue-800 text-white transition';
-        } else {
-          b.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/60 transition';
-        }
-      });
-
-      document.querySelectorAll('.mob-nav').forEach(b => {
-        b.className = b.dataset.tab === tabId
-          ? 'mob-nav flex flex-col items-center text-blue-800 text-[10px] font-semibold'
-          : 'mob-nav flex flex-col items-center text-slate-500 text-[10px] font-medium';
-      });
-    }
-
-    function renderFees() {
-      const container = document.getElementById('fees-list');
-      let pendingTotal = 0;
-      container.innerHTML = feesData.map(fee => {
-        if (fee.status === 'pending') pendingTotal += fee.amount;
-        return `
-          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="flex items-center gap-2">
-                <h4 class="font-bold text-slate-800">${fee.title}</h4>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${fee.status === 'paid' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
-                  ${fee.status === 'paid' ? 'Paid' : 'Pending'}
-                </span>
+            <p id="admin-message" class="mt-3 min-h-5 text-sm text-slate-500" role="status"></p>
+            <form id="record-form" class="hidden mt-4 rounded-2xl bg-slate-50 p-4">
+              <h3 id="form-title" class="mb-4 font-bold text-slate-900">Add record</h3>
+              <div id="record-fields" class="grid gap-3 sm:grid-cols-2"></div>
+              <div class="mt-4 flex gap-2">
+                <button type="submit" class="rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-900">Save record</button>
+                <button id="cancel-form-button" type="button" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-white">Cancel</button>
               </div>
-              <p class="text-xs text-slate-500 mt-1">Due Date: ${fee.due}</p>
-            </div>
-            <div class="flex items-center gap-4">
-              <span class="text-xl font-bold text-slate-800">₹${fee.amount.toLocaleString('en-IN')}</span>
-              ${fee.status === 'pending'
-                ? `<button onclick="openPaymentModal(${fee.id})" class="bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">Pay Now</button>`
-                : `<button onclick="viewReceipt(${fee.id})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-4 py-2 rounded-xl transition"><i class="fa-solid fa-receipt mr-1"></i> Receipt</button>`
-              }
-            </div>
+            </form>
           </div>
-        `;
-      }).join('');
-      document.getElementById('dash-pending-amount').innerText = '₹' + pendingTotal.toLocaleString('en-IN');
+          <div id="admin-record-list" class="space-y-3"><p class="text-sm text-slate-500">Choose a section to manage records.</p></div>
+        </section>
+      </main>
+      <nav class="mobile-bar no-scrollbar no-print fixed bottom-0 left-0 right-0 z-30 flex justify-around overflow-x-auto border-t border-slate-200 bg-white px-2 py-2 md:hidden">
+        <button data-page="dashboard" class="mobile-link min-w-16 px-2 py-1 text-center text-blue-800"><i class="fa-solid fa-house block text-lg"></i><span class="text-[10px] font-semibold">Home</span></button>
+        <button data-page="notices" class="mobile-link min-w-16 px-2 py-1 text-center text-slate-500"><i class="fa-solid fa-bullhorn block text-lg"></i><span class="text-[10px]">Notices</span></button>
+        <button data-page="timetable" class="mobile-link min-w-16 px-2 py-1 text-center text-slate-500"><i class="fa-solid fa-calendar-days block text-lg"></i><span class="text-[10px]">Timetable</span></button>
+        <button id="mobile-admin-nav" data-page="admin" class="mobile-link hidden min-w-16 px-2 py-1 text-center text-slate-500"><i class="fa-solid fa-sliders block text-lg"></i><span class="text-[10px]">Admin</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { addDoc, collection, deleteDoc, doc, getDocs, getFirestore, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA3Y6-ZuqgJPMTveSDHI3tDa6YXw1HVpcE",
+      authDomain: "school-ff4d4.firebaseapp.com",
+      projectId: "school-ff4d4",
+      storageBucket: "school-ff4d4.firebasestorage.app",
+      messagingSenderId: "474434061220",
+      appId: "1:474434061220:web:5aadfddd9a7f5b0c7d7731",
+      measurementId: "G-FT5VRZVRR0"
+    };
+    const ADMIN_EMAIL = "syedfaisal202621@gmail.com";
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const state = { user: null, isAdmin: false, notices: [], timetable: [], category: "notices", editingId: null };
+    const schemas = {
+      notices: [
+        { key: "title", label: "Notice title", required: true },
+        { key: "category", label: "Category", required: true },
+        { key: "date", label: "Publish date", type: "date", required: true },
+        { key: "body", label: "Notice details", type: "textarea", required: true, wide: true }
+      ],
+      timetable: [
+        { key: "className", label: "Class", required: true },
+        { key: "day", label: "Day", required: true },
+        { key: "time", label: "Time", required: true },
+        { key: "subject", label: "Subject", required: true },
+        { key: "teacher", label: "Teacher" },
+        { key: "room", label: "Room" }
+      ],
+      homework: [
+        { key: "student", label: "Student name", required: true },
+        { key: "className", label: "Class", required: true },
+        { key: "subject", label: "Subject", required: true },
+        { key: "task", label: "Assignment", type: "textarea", required: true, wide: true },
+        { key: "due", label: "Due date", type: "date", required: true },
+        { key: "status", label: "Status", options: ["Pending", "Complete"] }
+      ],
+      attendance: [
+        { key: "student", label: "Student name", required: true },
+        { key: "className", label: "Class", required: true },
+        { key: "date", label: "Date", type: "date", required: true },
+        { key: "status", label: "Status", options: ["Present", "Absent", "Late"] },
+        { key: "remarks", label: "Remarks", type: "textarea", wide: true }
+      ],
+      fees: [
+        { key: "student", label: "Student name", required: true },
+        { key: "className", label: "Class", required: true },
+        { key: "feeType", label: "Fee type", required: true },
+        { key: "amount", label: "Amount (₹)", type: "number", required: true },
+        { key: "dueDate", label: "Due date", type: "date" },
+        { key: "status", label: "Status", options: ["Pending", "Paid"] }
+      ]
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    function setMessage(selector, message, error = false) {
+      const element = $(selector);
+      element.textContent = message;
+      element.className = `mt-3 min-h-5 text-sm ${error ? "text-red-600" : "text-slate-500"}`;
     }
 
-    function openPaymentModal(id) {
-      const fee = feesData.find(f => f.id === id);
-      activeFeeId = id;
-      document.getElementById('pay-title').innerText = fee.title;
-      document.getElementById('pay-amount').innerText = '₹' + fee.amount.toLocaleString('en-IN');
-      document.getElementById('payment-modal').classList.remove('hidden');
-    }
-
-    function closePaymentModal() {
-      document.getElementById('payment-modal').classList.add('hidden');
-    }
-
-    function selectMethod(method) {
-      selectedMethod = method;
-      document.querySelectorAll('.pay-method-btn').forEach(btn => {
-        if (btn.innerText.includes(method.slice(0, 3))) {
-          btn.className = 'pay-method-btn border-2 border-blue-700 bg-blue-50 text-blue-900 rounded-xl p-2.5 text-xs font-semibold';
-        } else {
-          btn.className = 'pay-method-btn border border-slate-200 text-slate-600 rounded-xl p-2.5 text-xs font-semibold';
+    async function signIn() {
+      $("#login-message").textContent = "";
+      const provider = new GoogleAuthProvider();
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (error) {
+        if (error.code === "auth/popup-blocked") {
+          await signInWithRedirect(auth, provider);
+          return;
         }
-      });
-      document.getElementById('upi-field').style.display = method === 'UPI' ? 'block' : 'none';
-    }
-
-    function processPayment() {
-      const btn = document.getElementById('confirm-pay-btn');
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Processing...';
-      setTimeout(() => {
-        const fee = feesData.find(f => f.id === activeFeeId);
-        fee.status = 'paid';
-        fee.receipt = {
-          txnId: 'TXN' + Math.floor(1000000 + Math.random() * 9000000),
-          date: '19 Dec 2026',
-          method: selectedMethod
-        };
-        btn.disabled = false;
-        btn.innerText = 'Pay Securely Now';
-        closePaymentModal();
-        renderFees();
-        viewReceipt(fee.id);
-      }, 1200);
-    }
-
-    function viewReceipt(id) {
-      const fee = feesData.find(f => f.id === id);
-      document.getElementById('receipt-details').innerHTML = `
-        <div class="flex justify-between"><span class="text-slate-500">Student Name:</span><span class="font-semibold">Faisal (RKB-2026-1014)</span></div>
-        <div class="flex justify-between"><span class="text-slate-500">Fee Type:</span><span class="font-semibold">${fee.title}</span></div>
-        <div class="flex justify-between"><span class="text-slate-500">Transaction ID:</span><span class="font-semibold">${fee.receipt.txnId}</span></div>
-        <div class="flex justify-between"><span class="text-slate-500">Date:</span><span class="font-semibold">${fee.receipt.date}</span></div>
-        <div class="flex justify-between"><span class="text-slate-500">Payment Mode:</span><span class="font-semibold">${fee.receipt.method}</span></div>
-        <div class="flex justify-between pt-2 border-t text-base"><span class="font-bold">Amount Paid:</span><span class="font-extrabold text-green-700">₹${fee.amount.toLocaleString('en-IN')}</span></div>
-      `;
-      document.getElementById('receipt-modal').classList.remove('hidden');
-    }
-
-    function closeReceiptModal() {
-      document.getElementById('receipt-modal').classList.add('hidden');
-    }
-
-    function renderAttendance() {
-      const grid = document.getElementById('attendance-grid');
-      // Dec 1, 2026 is Tuesday (index 2)
-      let html = '<div></div><div></div>';
-      const absentDays = [4, 11];
-      for (let d = 1; d <= 31; d++) {
-        const dayOfWeek = (d + 1) % 7;
-        const isHoliday = dayOfWeek === 0 || d >= 25;
-        let cls = 'bg-green-100 text-green-800 font-semibold';
-        if (isHoliday) cls = 'bg-slate-100 text-slate-400';
-        else if (absentDays.includes(d)) cls = 'bg-red-100 text-red-700 font-semibold';
-        html += `<div class="h-10 rounded-lg flex items-center justify-center ${cls}">${d}</div>`;
+        $("#login-message").textContent = error.message || "Google sign-in failed. Please try again.";
       }
-      grid.innerHTML = html;
     }
 
-    function renderHomework() {
-      const list = document.getElementById('homework-list');
-      let pendingCount = 0;
-      list.innerHTML = homeworkData.map(hw => {
-        if (!hw.done) pendingCount++;
-        return `
-          <label class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-3 cursor-pointer">
-            <input type="checkbox" ${hw.done ? 'checked' : ''} onchange="toggleHomework(${hw.id})" class="mt-1 w-4 h-4 accent-blue-800" />
-            <div class="flex-1">
-              <div class="flex justify-between">
-                <span class="text-xs font-bold text-blue-800">${hw.subject}</span>
-                <span class="text-xs text-slate-400">Due: ${hw.due}</span>
-              </div>
-              <p class="text-sm mt-0.5 ${hw.done ? 'line-through text-slate-400' : 'text-slate-700'}">${hw.task}</p>
-            </div>
-          </label>
-        `;
-      }).join('');
-      document.getElementById('dash-hw-count').innerText = pendingCount;
+    async function loadCommonData() {
+      try {
+        const [noticeSnapshot, timetableSnapshot] = await Promise.all([
+          getDocs(collection(db, "notices")),
+          getDocs(collection(db, "timetable"))
+        ]);
+        state.notices = noticeSnapshot.docs.map(item => ({ id: item.id, ...item.data() })).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+        state.timetable = timetableSnapshot.docs.map(item => ({ id: item.id, ...item.data() })).sort((a, b) => `${a.day || ""} ${a.time || ""}`.localeCompare(`${b.day || ""} ${b.time || ""}`));
+        renderCommonData();
+      } catch (error) {
+        console.error("Could not load school information:", error);
+        $("#notices-list").innerHTML = '<p class="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">Could not load notices. Check that Firestore is enabled and its security rules are published.</p>';
+        $("#timetable-list").innerHTML = '<p class="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">Could not load timetable. Check that Firestore is enabled and its security rules are published.</p>';
+        $("#latest-notice").textContent = "School information could not be loaded.";
+      }
     }
 
-    function toggleHomework(id) {
-      const hw = homeworkData.find(h => h.id === id);
-      hw.done = !hw.done;
-      renderHomework();
+    function renderCommonData() {
+      $("#notice-count").textContent = state.notices.length;
+      $("#timetable-count").textContent = state.timetable.length;
+      $("#notices-list").innerHTML = state.notices.length ? state.notices.map(item => `
+        <article class="surface rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+          <div class="mb-3 flex items-center justify-between gap-3">
+            <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">${escapeHtml(item.category || "School notice")}</span>
+            <span class="shrink-0 text-xs text-slate-400">${escapeHtml(item.date || "")}</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">${escapeHtml(item.title || "Notice")}</h3>
+          <p class="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">${escapeHtml(item.body || "")}</p>
+        </article>`).join("") : '<p class="surface rounded-2xl border border-slate-100 bg-white p-5 text-sm text-slate-500">No school notices have been posted yet.</p>';
+      $("#latest-notice").innerHTML = state.notices.length
+        ? `<p class="font-semibold text-slate-900">${escapeHtml(state.notices[0].title || "Notice")}</p><p class="mt-1 text-slate-500">${escapeHtml(state.notices[0].body || "")}</p>`
+        : "There are no notices yet.";
+      $("#timetable-list").innerHTML = state.timetable.length ? state.timetable.map(item => `
+        <article class="surface rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div><p class="text-xs font-bold uppercase tracking-wide text-blue-700">${escapeHtml(item.day || "")} · ${escapeHtml(item.className || "")}</p><h3 class="mt-1 text-lg font-bold text-slate-900">${escapeHtml(item.subject || "Class")}</h3></div>
+            <span class="whitespace-nowrap rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">${escapeHtml(item.time || "")}</span>
+          </div>
+          <p class="mt-3 text-sm text-slate-500">${escapeHtml(item.teacher || "Teacher not listed")}${item.room ? ` · Room ${escapeHtml(item.room)}` : ""}</p>
+        </article>`).join("") : '<p class="surface rounded-2xl border border-slate-100 bg-white p-5 text-sm text-slate-500">No timetable entries have been added yet.</p>';
     }
 
-    function toggleTheme() {
-      const isDark = document.body.classList.toggle('dark-mode');
-      localStorage.setItem('schoolPortalTheme', isDark ? 'dark' : 'light');
-      updateThemeIcons(isDark);
+    function renderField(field, value = "") {
+      const id = `record-${field.key}`;
+      const control = field.options
+        ? `<select class="field mt-1.5" id="${id}" name="${field.key}">${field.options.map(option => `<option ${String(value || field.options[0]) === option ? "selected" : ""}>${option}</option>`).join("")}</select>`
+        : field.type === "textarea"
+          ? `<textarea class="field mt-1.5" id="${id}" name="${field.key}" rows="3" ${field.required ? "required" : ""}>${escapeHtml(value)}</textarea>`
+          : `<input class="field mt-1.5" id="${id}" name="${field.key}" type="${field.type || "text"}" value="${escapeHtml(value)}" ${field.required ? "required" : ""}>`;
+      return `<label class="block text-xs font-semibold text-slate-600 ${field.wide ? "sm:col-span-2" : ""}">${field.label}${field.required ? " *" : ""}${control}</label>`;
     }
 
-    function updateThemeIcons(isDark) {
-      document.querySelectorAll('.theme-toggle i').forEach(icon => {
-        icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    function openRecordForm(record = null) {
+      state.editingId = record ? record.id : null;
+      $("#form-title").textContent = record ? "Edit record" : "Add record";
+      $("#record-fields").innerHTML = schemas[state.category].map(field => renderField(field, record ? record[field.key] : "")).join("");
+      $("#record-form").classList.remove("hidden");
+      $("#record-form").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeRecordForm() {
+      $("#record-form").reset();
+      $("#record-form").classList.add("hidden");
+      state.editingId = null;
+    }
+
+    async function loadAdminRecords() {
+      $("#admin-record-list").innerHTML = '<p class="text-sm text-slate-500">Loading records…</p>';
+      try {
+        const snapshot = await getDocs(collection(db, state.category));
+        const records = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+        records.sort((a, b) => String(b.date || b.dueDate || b.due || "").localeCompare(String(a.date || a.dueDate || a.due || "")));
+        renderAdminRecords(records);
+        setMessage("#admin-message", `${records.length} record${records.length === 1 ? "" : "s"} in ${state.category}.`);
+      } catch (error) {
+        console.error("Could not load admin records:", error);
+        $("#admin-record-list").innerHTML = '<p class="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">Could not access this section. Firestore security rules must grant admin access.</p>';
+        setMessage("#admin-message", error.message || "Could not load records.", true);
+      }
+    }
+
+    function renderAdminRecords(records) {
+      const list = $("#admin-record-list");
+      if (!records.length) {
+        list.innerHTML = '<div class="surface rounded-2xl border border-slate-100 bg-white p-5 text-sm text-slate-500">No records yet. Use “Add record” to create one.</div>';
+        return;
+      }
+      list.innerHTML = records.map(record => {
+        const details = schemas[state.category].filter(field => field.key !== "body" && field.key !== "task" && field.key !== "remarks" && record[field.key]).slice(0, 4)
+          .map(field => `<span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs text-slate-600">${escapeHtml(field.label)}: ${escapeHtml(record[field.key])}</span>`).join("");
+        const title = record.title || record.subject || record.feeType || record.student || state.category;
+        const subtitle = record.body || record.task || record.remarks || "";
+        return `<article class="surface flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0"><h3 class="font-bold text-slate-900">${escapeHtml(title)}</h3>${subtitle ? `<p class="mt-1 line-clamp-2 text-sm text-slate-500">${escapeHtml(subtitle)}</p>` : ""}<div class="mt-2 flex flex-wrap gap-2">${details}</div></div>
+          <div class="flex shrink-0 gap-2"><button data-edit="${escapeHtml(record.id)}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50"><i class="fa-solid fa-pen mr-1"></i>Edit</button><button data-delete="${escapeHtml(record.id)}" class="rounded-lg border border-red-100 px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-50"><i class="fa-solid fa-trash mr-1"></i>Delete</button></div>
+        </article>`;
+      }).join("");
+      list._records = records;
+    }
+
+    async function saveRecord(event) {
+      event.preventDefault();
+      const data = {};
+      for (const field of schemas[state.category]) {
+        const value = new FormData(event.currentTarget).get(field.key);
+        if (value !== null && value !== "") data[field.key] = field.type === "number" ? Number(value) : String(value).trim();
+      }
+      data.updatedAt = serverTimestamp();
+      try {
+        if (state.editingId) {
+          await updateDoc(doc(db, state.category, state.editingId), data);
+        } else {
+          data.createdAt = serverTimestamp();
+          await addDoc(collection(db, state.category), data);
+        }
+        closeRecordForm();
+        setMessage("#admin-message", "Record saved.");
+        await loadAdminRecords();
+        if (state.category === "notices" || state.category === "timetable") await loadCommonData();
+      } catch (error) {
+        console.error("Could not save record:", error);
+        setMessage("#admin-message", error.message || "Could not save record. Check Firestore rules.", true);
+      }
+    }
+
+    async function deleteRecord(id) {
+      if (!confirm("Delete this record? This cannot be undone.")) return;
+      try {
+        await deleteDoc(doc(db, state.category, id));
+        setMessage("#admin-message", "Record deleted.");
+        await loadAdminRecords();
+        if (state.category === "notices" || state.category === "timetable") await loadCommonData();
+      } catch (error) {
+        console.error("Could not delete record:", error);
+        setMessage("#admin-message", error.message || "Could not delete record. Check Firestore rules.", true);
+      }
+    }
+
+    function showPage(page) {
+      if (page === "admin" && !state.isAdmin) return;
+      document.querySelectorAll(".page").forEach(section => section.classList.toggle("active", section.id === `page-${page}`));
+      document.querySelectorAll(".side-link").forEach(button => {
+        const active = button.dataset.page === page;
+        button.classList.toggle("bg-blue-800", active);
+        button.classList.toggle("font-semibold", active);
+        button.classList.toggle("text-blue-100", !active);
       });
+      document.querySelectorAll(".mobile-link").forEach(button => {
+        button.classList.toggle("text-blue-800", button.dataset.page === page);
+        button.classList.toggle("text-slate-500", button.dataset.page !== page);
+      });
+      if (page === "admin") loadAdminRecords();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function initializeTheme() {
-      const savedTheme = localStorage.getItem('schoolPortalTheme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
-      document.body.classList.toggle('dark-mode', isDark);
-      updateThemeIcons(isDark);
+    function setTheme(isDark) {
+      document.body.classList.toggle("dark-mode", isDark);
+      localStorage.setItem("schoolPortalTheme", isDark ? "dark" : "light");
+      document.querySelectorAll(".theme-toggle i").forEach(icon => icon.className = `fa-solid ${isDark ? "fa-sun" : "fa-moon"}`);
     }
 
-    initializeTheme();
-    renderFees();
-    renderAttendance();
-    renderHomework();
+    $("#sign-in-button").addEventListener("click", signIn);
+    document.querySelectorAll(".sign-out-button").forEach(button => button.addEventListener("click", () => signOut(auth)));
+    document.querySelectorAll(".theme-toggle").forEach(button => button.addEventListener("click", () => setTheme(!document.body.classList.contains("dark-mode"))));
+    document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
+    document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.go)));
+    $("#record-category").addEventListener("change", async event => {
+      state.category = event.target.value;
+      closeRecordForm();
+      await loadAdminRecords();
+    });
+    $("#new-record-button").addEventListener("click", () => openRecordForm());
+    $("#cancel-form-button").addEventListener("click", closeRecordForm);
+    $("#record-form").addEventListener("submit", saveRecord);
+    $("#admin-record-list").addEventListener("click", async event => {
+      const editButton = event.target.closest("[data-edit]");
+      const deleteButton = event.target.closest("[data-delete]");
+      if (editButton) {
+        const record = ($("#admin-record-list")._records || []).find(item => item.id === editButton.dataset.edit);
+        if (record) openRecordForm(record);
+      } else if (deleteButton) {
+        await deleteRecord(deleteButton.dataset.delete);
+      }
+    });
+
+    setTheme(localStorage.getItem("schoolPortalTheme") === "dark");
+    getRedirectResult(auth).catch(error => {
+      $("#login-message").textContent = error.message || "Google sign-in failed. Please try again.";
+    });
+    onAuthStateChanged(auth, async user => {
+      state.user = user;
+      state.isAdmin = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      $("#login-screen").classList.toggle("hidden", Boolean(user));
+      $("#portal").classList.toggle("hidden", !user);
+      if (!user) return;
+      $("#sidebar-email").textContent = user.email || "";
+      $("#welcome-email").textContent = user.email || "";
+      $("#role-badge").textContent = state.isAdmin ? "Administrator" : "Signed in";
+      $("#header-role").textContent = state.isAdmin ? "Administrator" : "Signed in";
+      $("#admin-nav").classList.toggle("hidden", !state.isAdmin);
+      $("#mobile-admin-nav").classList.toggle("hidden", !state.isAdmin);
+      state.category = $("#record-category").value;
+      showPage("dashboard");
+      await loadCommonData();
+    });
   </script>
 </body>
 </html>
