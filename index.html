@@ -3,17 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172554">
+  <meta name="theme-color" content="#10233f">
   <title>School Portal | Dr. R.K. Bhatt English Medium School</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
     * { box-sizing: border-box; }
-    body { font-family: 'DM Sans', sans-serif; }
+    body { font-family: 'Manrope', sans-serif; background: #f4f7fb; }
     .page { display: none; }
     .page.active { display: block; animation: appear .2s ease-out; }
     @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    #login-screen { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 18% 18%, rgb(20 184 166 / 24%), transparent 34%), radial-gradient(ellipse at 83% 78%, rgb(56 189 248 / 18%), transparent 32%), linear-gradient(135deg, #0b172b, #142d50 58%, #0d5260); }
+    #login-screen::before, #login-screen::after { content: ""; position: absolute; z-index: -1; width: 25rem; height: 25rem; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; }
+    #login-screen::before { top: -13rem; right: -5rem; box-shadow: 0 0 0 2.5rem rgb(255 255 255 / 3%), 0 0 0 5rem rgb(255 255 255 / 2%); }
+    #login-screen::after { bottom: -17rem; left: -9rem; width: 32rem; height: 32rem; }
+    .login-card { position: relative; z-index: 1; border: 1px solid rgb(255 255 255 / 65%); border-radius: 1.75rem; box-shadow: 0 30px 90px rgb(3 14 31 / 34%); }
+    .login-logo { background: linear-gradient(145deg, #0f766e, #123f67); box-shadow: 0 10px 24px rgb(15 118 110 / 26%); }
+    .login-school { letter-spacing: .14em; color: #0f766e; }
+    #sign-in-button { min-height: 3.25rem; border-radius: .9rem; box-shadow: 0 4px 12px rgb(15 23 42 / 4%); }
+    #sign-in-button:hover { border-color: #99d5cc; background: #f4fbfa; transform: translateY(-1px); }
+    #portal aside.portal-sidebar { background: linear-gradient(180deg, #10233f 0%, #0c1a30 100%); }
+    #portal aside.portal-sidebar .side-link { transition: background .2s ease, transform .2s ease, color .2s ease; }
+    #portal aside.portal-sidebar .side-link:hover { transform: translateX(2px); }
+    #portal aside.portal-sidebar .side-link.bg-blue-800 { background: linear-gradient(110deg, #0f766e, #11655f); color: #fff; box-shadow: 0 8px 20px rgb(4 46 44 / 30%); }
+    #portal header.portal-header { border-color: #e6ebf2; box-shadow: 0 4px 18px rgb(16 35 63 / 4%); }
+    .hero-card { background: linear-gradient(115deg, #10233f 0%, #124b63 60%, #0f766e 100%) !important; }
+    .surface { border-radius: 1.25rem; box-shadow: 0 8px 26px rgb(16 35 63 / 5%); transition: transform .2s ease, box-shadow .2s ease; }
+    .surface:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgb(16 35 63 / 9%); }
+    button.bg-blue-800:not(.side-link) { background: linear-gradient(120deg, #0f766e, #115e59); box-shadow: 0 6px 16px rgb(15 118 110 / 16%); }
+    button.bg-blue-800:not(.side-link):hover { background: linear-gradient(120deg, #0b665f, #0f514d); }
+    .mobile-bar { box-shadow: 0 -8px 28px rgb(16 35 63 / 8%); }
     body.dark-mode { background: #0b1220; color: #e2e8f0; }
     .dark-mode .surface { background: #111c2f; border-color: #26364f; }
     .dark-mode .soft-surface { background: #17243a; }
@@ -28,6 +48,11 @@
     .dark-mode .border-slate-200 { border-color: #26364f; }
     .dark-mode .field { color: #e2e8f0; background: #0b1220; border-color: #354862; }
     .dark-mode .mobile-bar { background: #111c2f; border-color: #26364f; }
+    .dark-mode #portal header.portal-header { background: rgb(17 28 47 / 96%); border-color: #26364f; }
+    .dark-mode #page-dashboard .surface,
+    .dark-mode #page-notices .surface,
+    .dark-mode #page-timetable .surface,
+    .dark-mode #page-admin .surface { box-shadow: 0 8px 28px rgb(0 0 0 / 18%); }
     #portal:not(.hidden) { display: flex; flex-direction: column; }
     .field { width: 100%; border: 1px solid #dbe3ee; border-radius: .75rem; padding: .65rem .8rem; outline: none; background: #fff; }
     .field:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 14%); }
@@ -38,11 +63,11 @@
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800">
   <section id="login-screen" class="min-h-screen flex items-center justify-center p-5 bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-800">
-    <div class="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
-      <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-900 text-2xl text-white">
+    <div class="login-card w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
+      <div class="login-logo mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl text-2xl text-white">
         <i class="fa-solid fa-graduation-cap"></i>
       </div>
-      <p class="text-center text-xs font-bold uppercase tracking-[.18em] text-blue-700">Dr. R.K. Bhatt English Medium School</p>
+      <p class="login-school text-center text-xs font-bold uppercase">Dr. R.K. Bhatt English Medium School</p>
       <h1 class="mt-2 text-center text-2xl font-extrabold text-slate-900">School Portal</h1>
       <p class="mt-2 text-center text-sm text-slate-500">Palsana, Gujarat · Sign in with your Google account to continue.</p>
       <button id="sign-in-button" class="mt-7 flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 px-4 py-3 font-semibold text-slate-700 transition hover:bg-slate-50">
@@ -54,7 +79,7 @@
   </section>
 
   <div id="portal" class="hidden min-h-screen">
-    <aside class="no-print hidden w-72 shrink-0 flex-col bg-blue-950 p-5 text-white md:flex">
+    <aside class="portal-sidebar no-print hidden w-72 shrink-0 flex-col bg-blue-950 p-5 text-white md:flex">
       <div class="flex items-center gap-3 border-b border-blue-800 pb-5">
         <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-xl text-blue-950"><i class="fa-solid fa-graduation-cap"></i></div>
         <div><h1 class="text-sm font-bold leading-tight">Dr. R.K. Bhatt English Medium School</h1><p class="mt-1 text-xs text-blue-200">Palsana, Gujarat</p></div>
@@ -76,7 +101,7 @@
     </aside>
 
     <div class="flex min-h-screen min-w-0 flex-1 flex-col">
-      <header class="no-print sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur md:px-8">
+      <header class="portal-header no-print sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur md:px-8">
         <div class="flex items-center gap-3">
           <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-900 text-white md:hidden"><i class="fa-solid fa-graduation-cap"></i></div>
           <div><p class="text-sm font-bold text-slate-800 md:text-base">School Portal</p><p id="welcome-email" class="max-w-[52vw] truncate text-xs text-slate-500"></p></div>
@@ -90,7 +115,7 @@
 
       <main class="mx-auto w-full max-w-6xl flex-1 p-4 pb-24 md:p-8">
         <section id="page-dashboard" class="page active space-y-6">
-          <div class="overflow-hidden rounded-3xl bg-gradient-to-r from-blue-950 via-blue-800 to-indigo-700 p-6 text-white shadow-lg md:p-8">
+          <div class="hero-card overflow-hidden rounded-3xl bg-gradient-to-r from-blue-950 via-blue-800 to-indigo-700 p-6 text-white shadow-lg md:p-8">
             <p class="text-xs font-bold uppercase tracking-[.16em] text-blue-200">Dr. R.K. Bhatt English Medium School · Palsana</p>
             <h2 class="mt-2 text-2xl font-extrabold md:text-3xl">Welcome to the school portal</h2>
             <p class="mt-2 max-w-2xl text-sm text-blue-100">Stay up to date with school notices and the class timetable.</p>
@@ -126,7 +151,7 @@
         </section>
 
         <section id="page-admin" class="page space-y-5">
-          <div class="rounded-2xl bg-gradient-to-r from-blue-950 to-blue-800 p-6 text-white">
+          <div class="hero-card rounded-2xl bg-gradient-to-r from-blue-950 to-blue-800 p-6 text-white">
             <p class="text-xs font-bold uppercase tracking-[.16em] text-blue-200">Administrator access</p>
             <h2 class="mt-1 text-2xl font-extrabold">Admin control</h2>
             <p class="mt-1 text-sm text-blue-100">Manage school announcements and private student records.</p>
