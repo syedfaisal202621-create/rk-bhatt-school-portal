@@ -113,7 +113,10 @@
         </section>
 
         <section id="page-notices" class="page space-y-5">
-          <div><p class="text-xs font-bold uppercase tracking-[.16em] text-blue-700">School updates</p><h2 class="mt-1 text-2xl font-extrabold text-slate-900">Notice board</h2><p class="mt-1 text-sm text-slate-500">Official announcements from the school.</p></div>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div><p class="text-xs font-bold uppercase tracking-[.16em] text-blue-700">School updates</p><h2 class="mt-1 text-2xl font-extrabold text-slate-900">Notice board</h2><p class="mt-1 text-sm text-slate-500">Official announcements from the school.</p></div>
+            <button id="add-notice-button" class="hidden self-start rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-900 sm:self-auto"><i class="fa-solid fa-plus mr-2"></i>Add notice</button>
+          </div>
           <div id="notices-list" class="space-y-4"><p class="text-sm text-slate-500">Loading notices…</p></div>
         </section>
 
@@ -416,6 +419,13 @@
       await loadAdminRecords();
     });
     $("#new-record-button").addEventListener("click", () => openRecordForm());
+    $("#add-notice-button").addEventListener("click", () => {
+      $("#record-category").value = "notices";
+      state.category = "notices";
+      closeRecordForm();
+      showPage("admin");
+      openRecordForm();
+    });
     $("#cancel-form-button").addEventListener("click", closeRecordForm);
     $("#record-form").addEventListener("submit", saveRecord);
     $("#admin-record-list").addEventListener("click", async event => {
@@ -445,6 +455,7 @@
       $("#header-role").textContent = state.isAdmin ? "Administrator" : "Signed in";
       $("#admin-nav").classList.toggle("hidden", !state.isAdmin);
       $("#mobile-admin-nav").classList.toggle("hidden", !state.isAdmin);
+      $("#add-notice-button").classList.toggle("hidden", !state.isAdmin);
       state.category = $("#record-category").value;
       showPage("dashboard");
       await loadCommonData();
